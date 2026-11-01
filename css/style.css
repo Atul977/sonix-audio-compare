@@ -178,6 +178,12 @@
     transform: translateY(1px);
 }
 
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
 .btn-primary {
     background: var(--accent-amber);
     color: #090b10;
@@ -802,7 +808,7 @@
 
 /* Footer */
 .site-footer {
-    padding-block: 2rem;
+    padding: 2rem 0 5.5rem;
     border-top: 1px solid var(--border-subtle);
     background: var(--bg-surface);
 }
@@ -1007,9 +1013,36 @@
         gap: 0.85rem;
     }
 
+    .search-sort-group {
+        width: 100%;
+    }
+
+    .search-box {
+        flex: 1 1 200px;
+    }
+
     .search-box input {
         width: 100%;
-        min-width: 11rem;
+        min-width: 9rem;
+    }
+
+    .tab-btn,
+    .btn {
+        min-height: 44px;
+    }
+
+    .compare-scroll {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .compare-table thead th:first-child,
+    .compare-table tbody th {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        width: 145px;
+        min-width: 135px;
+        box-shadow: 6px 0 12px -8px rgba(0, 0, 0, 0.75);
     }
 
     .guide-grid,
@@ -1030,5 +1063,27 @@
 
     .card-actions {
         grid-template-columns: 1fr;
+    }
+
+    .dock-inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dock-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }
