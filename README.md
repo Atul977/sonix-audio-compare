@@ -7,7 +7,7 @@ A responsive static frontend built from scratch with **HTML5, CSS3, and Vanilla 
 ## Features
 
 - **Audio Gear Catalog:** Browse 12 models across `Headphones`, `IEMs`, `DAC / Amps`, and `Studio Monitors` with category tabs, live search, and sorting.
-- **3-Way Comparison Matrix:** Compare up to three devices side-by-side across impedance, sensitivity, driver design, frequency response, and tonal scores, with a **Highlight Differences** toggle.
+- **Multi-Device Comparison Matrix:** Compare multiple devices side-by-side across impedance, sensitivity, driver design, frequency response, and tonal scores, with a **Highlight Differences** toggle.
 - **Spec Inspector Modal:** Quick-view dialog detailing full hardware specifications, 5-axis tuning bars, and highlights.
 - **Zero Build Dependencies:** Pure static assets with custom inline SVG hardware artwork, ready to host directly on GitHub Pages.
 

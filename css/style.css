@@ -722,6 +722,11 @@
     background: var(--bg-surface-elevated);
 }
 
+.compare-table thead th:not(:first-child),
+.compare-table tbody td {
+    min-width: 190px;
+}
+
 .compare-table tbody th {
     width: 195px;
     font-family: var(--font-mono);
@@ -876,6 +881,8 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
+    max-height: 4.5rem;
+    overflow-y: auto;
 }
 
 .dock-chip {

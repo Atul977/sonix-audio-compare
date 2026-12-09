@@ -1,5 +1,4 @@
 (function () {
-    const MAX_COMPARE = 3;
     const DEFAULT_COMPARE_IDS = ["hd-650-ref", "sundara-planar"];
     const PRODUCTS = Array.isArray(window.SONIX_CATALOG) ? window.SONIX_CATALOG : [];
 
@@ -116,7 +115,7 @@
         const idx = state.selectedIds.indexOf(productId);
         if (idx >= 0) {
             state.selectedIds.splice(idx, 1);
-        } else if (state.selectedIds.length < MAX_COMPARE) {
+        } else {
             state.selectedIds.push(productId);
         }
         renderAll();
@@ -124,7 +123,6 @@
 
     function renderCatalog() {
         const items = getFilteredProducts();
-        const atLimit = state.selectedIds.length >= MAX_COMPARE;
 
         dom.resultCount.textContent = `Showing ${items.length} of ${PRODUCTS.length} reference devices`;
 
@@ -143,12 +141,7 @@
         dom.productGrid.innerHTML = items
             .map((p) => {
                 const isSelected = state.selectedIds.includes(p.id);
-                const disabledAttr = !isSelected && atLimit ? "disabled" : "";
-                const compareText = isSelected
-                    ? "Selected"
-                    : atLimit
-                      ? "Max 3 Selected"
-                      : "Add to Compare";
+                const compareText = isSelected ? "Selected" : "Add to Compare";
                 const compareBtnClass = isSelected ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
 
                 return `
@@ -202,7 +195,6 @@
                                 class="${compareBtnClass}"
                                 data-compare="${escapeHtml(p.id)}"
                                 aria-pressed="${isSelected}"
-                                ${disabledAttr}
                             >
                                 ${compareText}
                             </button>
@@ -221,7 +213,7 @@
         if (selected.length === 0) {
             dom.compareContainer.innerHTML = `
                 <div class="compare-empty">
-                    <p>No devices selected yet. Pick up to 3 models from the catalog above or load the reference pair.</p>
+                    <p>No devices selected yet. Pick models from the catalog above or load the reference pair.</p>
                     <button type="button" class="btn btn-primary btn-sm" data-load-preset="true">
                         Load Reference Pair
                     </button>
@@ -313,7 +305,7 @@
         }
 
         dom.compareDock.hidden = false;
-        dom.dockTitle.textContent = `${selected.length} of ${MAX_COMPARE} selected`;
+        dom.dockTitle.textContent = `${selected.length} ${selected.length === 1 ? "device" : "devices"} selected`;
         dom.dockChips.innerHTML = selected
             .map(
                 (p) => `
@@ -338,7 +330,6 @@
             return;
         }
         const isSelected = state.selectedIds.includes(p.id);
-        const atLimit = state.selectedIds.length >= MAX_COMPARE;
 
         dom.modalBody.innerHTML = `
             <span class="eyebrow">${escapeHtml(p.brand)} &bull; ${escapeHtml(p.categoryLabel)}</span>
@@ -374,9 +365,8 @@
                 type="button"
                 class="btn ${isSelected ? "btn-secondary" : "btn-primary"}"
                 data-compare="${escapeHtml(p.id)}"
-                ${!isSelected && atLimit ? "disabled" : ""}
             >
-                ${isSelected ? "Remove from Comparison" : atLimit ? "Comparison Full (Max 3)" : "Add to Comparison"}
+                ${isSelected ? "Remove from Comparison" : "Add to Comparison"}
             </button>
         `;
 
