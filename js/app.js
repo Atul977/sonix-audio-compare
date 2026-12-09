@@ -5,7 +5,7 @@
 
     const COMPARE_ROWS = [
         { label: "Category", getValue: (p) => p.categoryLabel },
-        { label: "Price (INR)", getValue: (p) => formatPrice(p.price) },
+        { label: "Price", getValue: (p) => formatPrice(p.price) },
         { label: "Lab Rating", getValue: (p) => `${p.rating.toFixed(1)} / 5.0` },
         { label: "Driver / Topology", getValue: (p) => p.driver },
         { label: "Frequency Range", getValue: (p) => p.frequency },
