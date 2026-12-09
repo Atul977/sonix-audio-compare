@@ -5,7 +5,7 @@
 
     const COMPARE_ROWS = [
         { label: "Category", getValue: (p) => p.categoryLabel },
-        { label: "Price (USD)", getValue: (p) => `$${p.price}` },
+        { label: "Price (INR)", getValue: (p) => formatPrice(p.price) },
         { label: "Lab Rating", getValue: (p) => `${p.rating.toFixed(1)} / 5.0` },
         { label: "Driver / Topology", getValue: (p) => p.driver },
         { label: "Frequency Range", getValue: (p) => p.frequency },
@@ -50,6 +50,10 @@
         modalBody: document.getElementById("modal-body"),
         modalClose: document.getElementById("modal-close")
     };
+
+    function formatPrice(amount) {
+        return `₹${Number(amount).toLocaleString("en-IN")}`;
+    }
 
     function escapeHtml(text) {
         return String(text)
@@ -159,7 +163,7 @@
                         <span class="card-brand">${escapeHtml(p.brand)}</span>
                         <div class="card-title-row">
                             <h3 class="card-title">${escapeHtml(p.name)}</h3>
-                            <span class="card-price">$${p.price}</span>
+                            <span class="card-price">${formatPrice(p.price)}</span>
                         </div>
 
                         <p class="card-summary">${escapeHtml(p.summary)}</p>
@@ -338,7 +342,7 @@
 
         dom.modalBody.innerHTML = `
             <span class="eyebrow">${escapeHtml(p.brand)} &bull; ${escapeHtml(p.categoryLabel)}</span>
-            <h2 id="modal-title" style="margin: 0.3rem 0 0.5rem;">${escapeHtml(p.name)} &mdash; $${p.price}</h2>
+            <h2 id="modal-title" style="margin: 0.3rem 0 0.5rem;">${escapeHtml(p.name)} &mdash; ${formatPrice(p.price)}</h2>
             <p style="margin: 0 0 1rem; color: var(--text-secondary);">${escapeHtml(p.summary)}</p>
 
             <div class="card-art" style="height: 140px;">${p.artwork}</div>

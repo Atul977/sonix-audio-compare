@@ -8,7 +8,7 @@ A clean, responsive static web interface built from scratch using **semantic HTM
 
 ## Features
 
-- **Interactive Audio Catalog:** Browse 6 reference models across four categories (`Headphones`, `IEMs`, `DAC / Amps`, `Studio Monitors`) with live category tab filtering, instant keyword search (model, brand, driver, impedance), and multi-criteria sorting.
+- **Interactive Audio Catalog:** Browse 6 reference models across four categories (`Headphones`, `IEMs`, `DAC / Amps`, `Studio Monitors`) with live category tab filtering, instant keyword search (model, brand, driver, impedance), and multi-criteria sorting in Indian Rupees (`₹` / `INR`).
 - **3-Way Side-by-Side Comparison Matrix:** Compare up to three audio devices simultaneously across 16 metrics (driver topology, frequency response, impedance, sensitivity, amplification needs, connectivity, weight, and tonal scores).
 - **Difference Highlighter:** Toggle **Highlight Differences** to visually emphasize rows where selected devices diverge.
 - **Acoustic Spec Inspector Modal:** Deep-dive modal with full specifications, 5-axis tonal balance bars (`Sub-Bass`, `Midrange`, `Treble`, `Stage`, `Detail`), and key highlights, supporting keyboard (`Escape`) and backdrop dismissal.
@@ -24,7 +24,7 @@ A clean, responsive static web interface built from scratch using **semantic HTM
 | [`css/tokens.css`](css/tokens.css) | CSS custom properties for dark studio color palette, `clamp()` fluid typography scale, spacing tokens, and accessibility focus rings |
 | [`css/style.css`](css/style.css) | Responsive CSS Grid (`repeat(auto-fit, minmax(305px, 1fr))`), Flexbox toolbars, sticky frosted-glass navbar, mobile comparison table sticky label column, and `@media (prefers-reduced-motion: reduce)` |
 | [`js/catalog.js`](js/catalog.js) | Structured Hi-Fi hardware catalog data and inline SVG equipment illustrations |
-| [`js/app.js`](js/app.js) | Client-side state management, event delegation, XSS-safe template escaping, filtering/sorting, and comparison matrix rendering |
+| [`js/app.js`](js/app.js) | Client-side state management, event delegation, `en-IN` INR currency formatting, XSS-safe template escaping, filtering/sorting, and comparison matrix rendering |
 
 ### Responsive Breakpoints
 - **`> 1024px` (Desktop):** Two-column hero grid, multi-column product catalog (`305px+` auto-fit cards), 3-column acoustic guide, full comparison matrix.
